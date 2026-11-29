@@ -17,6 +17,7 @@ NivelUp Store no sabe cómo agrupar a sus clientes para ofrecerles promociones p
 |---|---|
 | `dataset_clientes_nivelup.csv` | Dataset en CSV (UTF-8, separador coma) |
 | `Dataset_NivelUp_Videojuegos.xlsx` | Mismo dataset en Excel, con hojas *Diccionario* y *Léeme* |
+| `PA3_NivelUp_Analisis.ipynb` | Notebook de Python con el análisis completo: limpieza, exploración, K-means, regresión logística y árbol de decisión |
 
 - **Registros:** 5 025 filas (incluye 25 duplicadas a propósito)
 - **Columnas:** 21
@@ -56,9 +57,17 @@ El dataset incluye **problemas de calidad intencionales** para practicar el prep
 
 ```python
 import pandas as pd
-url = "https://raw.githubusercontent.com/<usuario>/<repositorio>/main/dataset_clientes_nivelup.csv"
+url = "https://raw.githubusercontent.com/Mashernan/PA3-NivelUp-Videojuegos/refs/heads/main/dataset_clientes_nivelup.csv"
 df = pd.read_csv(url)
+print(df.shape)  # (5025, 21)
 ```
+
+## Resultados principales
+
+- **4 segmentos (K-means):** Gamers frecuentes (22 % de clientes, 51 % del gasto), Cazadores de ofertas, Compradores premium ocasionales y Clientes en riesgo.
+- **Predicción de compra:** regresión logística con exactitud de 75 % y AUC de 0,82. Agregar al carrito multiplica por 6,4 las probabilidades de compra.
+
+Para reproducir el análisis, abra el notebook en Jupyter o Google Colab; los datos se cargan directamente desde este repositorio.
 
 ## Licencia
 
